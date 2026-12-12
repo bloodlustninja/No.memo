@@ -23,7 +23,9 @@ jobs:
           cache: gradle
 
       - name: Run unit tests
-        run: ./gradlew testDebugUnitTest
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest
 
       - name: Decode release keystore (if configured)
         env:
