@@ -119,8 +119,8 @@ NO MEMO is designed as an uncompromising response to modern software bloat: no a
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/no-memo.git
-   cd no-memo
+   git clone https://github.com/bloodlustninja/No.memo.git
+   cd No.memo
    ```
 
 2. Assemble the debug APK:

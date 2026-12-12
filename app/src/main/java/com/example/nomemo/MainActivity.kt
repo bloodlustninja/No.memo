@@ -93,6 +93,10 @@ class MainActivity : AppCompatActivity() {
                 archivedNotes = archivedNotes,
                 availableTags = availableTags,
                 activeTag = activeTag,
+                showOnboardingOnStart = !prefsManager.isOnboardingCompleted,
+                onOnboardingComplete = {
+                    prefsManager.isOnboardingCompleted = true
+                },
                 onNoteClick = { note ->
                     openEditor(
                         type = note.type,

@@ -134,6 +134,8 @@ fun MainNotesScreen(
     onDockImageClick: () -> Unit,
     onDockVoiceClick: () -> Unit,
     onSaveFlashNote: (Note) -> Unit = {},
+    showOnboardingOnStart: Boolean = false,
+    onOnboardingComplete: () -> Unit = {},
     modifier: Modifier = Modifier,
     isDarkTheme: Boolean = true,
 ) {
@@ -149,6 +151,7 @@ fun MainNotesScreen(
     var isSearchActive by remember { mutableStateOf(false) }
     var searchQuery by remember { mutableStateOf("") }
     var showFlashNote by remember { mutableStateOf(false) }
+    var showOnboarding by remember(showOnboardingOnStart) { mutableStateOf(showOnboardingOnStart) }
     var showFocusTimer by remember { mutableStateOf(false) }
     var showArchiveVault by remember { mutableStateOf(false) }
     var isBoardView by remember { mutableStateOf(false) }
@@ -449,6 +452,22 @@ fun MainNotesScreen(
                                     onClick = {
                                         showMoreMenu = false
                                         onMirrorFolderClick()
+                                    },
+                                )
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(
+                                            "FIELD GUIDE",
+                                            fontFamily = FontFamily.Monospace,
+                                            fontSize = 11.sp,
+                                            fontWeight = FontWeight.Medium,
+                                            color = NothingThemeColors.textPrimary,
+                                            letterSpacing = 1.sp,
+                                        )
+                                    },
+                                    onClick = {
+                                        showMoreMenu = false
+                                        showOnboarding = true
                                     },
                                 )
                                 DropdownMenuItem(
@@ -1000,6 +1019,21 @@ fun MainNotesScreen(
                     lockedNoteForAuth = null
                 },
             )
+
+            // First-Time User Field Guide Overlay
+            AnimatedVisibility(
+                visible = showOnboarding,
+                enter = fadeIn(tween(220)),
+                exit = fadeOut(tween(180)),
+                modifier = Modifier.zIndex(90f),
+            ) {
+                NothingOnboardingOverlay(
+                    onComplete = {
+                        showOnboarding = false
+                        onOnboardingComplete()
+                    },
+                )
+            }
 
             // Custom Nothing HUD Notification Pill
             AnimatedVisibility(

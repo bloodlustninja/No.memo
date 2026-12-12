@@ -15,6 +15,7 @@ class PreferencesManager(context: Context) {
         private const val KEY_ACCENT_HEX = "key_accent_hex"
         private const val KEY_DOT_SPACING = "key_dot_spacing"
         private const val KEY_WAVE_SPEED_MS = "key_wave_speed_ms"
+        private const val KEY_ONBOARDING_COMPLETED = "key_onboarding_completed"
     }
 
     var themeMode: String
@@ -50,4 +51,8 @@ class PreferencesManager(context: Context) {
     var markdownMirrorUri: String?
         get() = prefs.getString("key_markdown_mirror_uri", null)
         set(value) = prefs.edit().putString("key_markdown_mirror_uri", value).apply()
+
+    var isOnboardingCompleted: Boolean
+        get() = prefs.getBoolean(KEY_ONBOARDING_COMPLETED, false)
+        set(value) = prefs.edit().putBoolean(KEY_ONBOARDING_COMPLETED, value).apply()
 }
